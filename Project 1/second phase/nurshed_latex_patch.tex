@@ -1,0 +1,353 @@
+% ============================================================
+% LATEX PATCH -- Nurshed's section (Strengths, Significance & Technical Limitations)
+% Verified against the actual .tex source shared by the first author.
+% Each block below is FIND (what's currently in the file) / REPLACE (what to paste in).
+% No manual renumbering needed -- \section/\subsection auto-number in LaTeX.
+% ============================================================
+
+
+% ------------------------------------------------------------
+% 1. TECHNICAL NOVELTY -- Section 2 (Introduction)
+% Insert as a NEW paragraph, immediately before the paragraph
+% beginning "The headline finding runs against the grain..."
+% ------------------------------------------------------------
+
+% --- FIND (do not delete -- insert new text directly BEFORE this paragraph) ---
+%   The headline finding runs against the grain of this literature: text-only
+%   verification produces no measurable effect ($p=1.00$)...
+
+% --- INSERT BEFORE IT ---
+This study makes four contributions. First, it provides, to our knowledge, the
+first direct empirical test of whether an Analyst--Critic LLM/VLM verification
+architecture -- previously validated only with paid, frontier-scale models --
+improves classification accuracy under free, quantized, locally hosted,
+small-parameter constraints, using CNN-based skin-disease severity grading as
+the test domain. Second, the Analyst and Critic roles are deliberately
+implemented with the same underlying model under different prompts, isolating
+the effect of a second reasoning pass from the confound of substituting a
+stronger model. Third, every Analyst/Critic/Coordinator decision is verified
+post hoc by a zero-mismatch rule-conformance audit (\S\ref{sec:audit}), which
+confirms that the gating and override logic behaved exactly as specified
+across all 693 test images and all four configurations; this allows the
+reported failure modes to be attributed to model behavior rather than to
+implementation error. Fourth, the paper proposes and empirically supports a
+three-condition framework -- calibration, information access, and error
+independence -- for predicting when agentic verification will help a
+competent base classifier, offering a diagnostic checklist rather than a
+single anecdotal result.
+
+
+% ------------------------------------------------------------
+% 2a. EXPERIMENTAL RIGOR -- new \subsection after Section 4.10
+% (Coordinator and Final Prediction), before Section 4.11
+% (Experimental Configurations)
+% ------------------------------------------------------------
+
+% --- FIND ---
+%   This is deterministic coordination rule as the explicit decision of the
+%   Critic decides the CNN prediction to be retained or replaced.
+%
+%   \subsection{Experimental Configurations}
+
+% --- REPLACE WITH ---
+This is deterministic coordination rule as the explicit decision of the
+Critic decides the CNN prediction to be retained or replaced.
+
+\subsection{Implementation Correctness Audit}
+\label{sec:audit}
+
+Because a null or negative result is only informative if it can be attributed
+to model behavior rather than to a coding error, every Coordinator decision
+was audited against its stated rule after inference. Two checks were run for
+each configuration: (i) whenever the Analyst's self-reported confidence met
+the acceptance threshold and its prediction differed from the CNN's top-1
+class, the final prediction was verified to equal the Analyst's alternative,
+and to equal the CNN's top-1 class otherwise; (ii) whenever the Critic
+returned \texttt{support\_alternative}, the final prediction was verified to
+differ from the CNN's top-1 class, and whenever it returned
+\texttt{confirm\_cnn}, the final prediction was verified to equal it. Across
+all 693 test images in all four configurations, zero mismatches were found.
+This audit is the basis for attributing the observed accuracy changes in
+Section~\ref{sec:results} to the language models' judgments rather than to
+defects in the gating or coordination logic.
+
+\subsection{Experimental Configurations}
+
+
+% ------------------------------------------------------------
+% 2b. EXPERIMENTAL RIGOR -- new \subsection at the START of
+% Section 6 (Result), before Section 6.1 (Text-Only Agent
+% Verification). Tables use the same |l|c|c|c| style as the
+% paper's existing tables.
+% ------------------------------------------------------------
+
+% --- FIND ---
+%   \section{Result}
+%   \label{sec:results}
+%
+%   \subsection{Text-Only Agent Verification}
+
+% --- REPLACE WITH ---
+\section{Result}
+\label{sec:results}
+
+\subsection{Extended CNN Baseline Metrics}
+
+The CNN baseline's accuracy figure (82.11\%, 569/693) is reported throughout
+the paper, but macro-averaged and per-class metrics -- already computed
+during evaluation -- were not previously included. They are reported here in
+full, together with a correction to how the macro average itself should be
+read. Eczema Mild has zero true test samples, but the trained model predicts
+this label for a small number of test images regardless; because
+scikit-learn's default label set is drawn from the union of true and
+predicted labels, this reintroduces Eczema Mild as a phantom, zero-support
+class in a naive macro average, deflating it to precision 0.7503 / recall
+0.7184 / F1 0.7331. Restricting the average to the seven classes with genuine
+test support -- equivalently, since all seven have equal support ($n=99$
+each), the support-weighted average -- gives the representative figures
+reported in Table~\ref{tab:cnn-extended}: precision 0.8575, recall 0.8211,
+F1 0.8378.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Class & Precision & Recall & F1 & Support \\
+\hline
+Acne Mild & 0.7864 & 0.8182 & 0.8020 & 99 \\
+Acne Moderate & 0.7158 & 0.6869 & 0.7010 & 99 \\
+Acne Severe & 0.8889 & 0.8889 & 0.8889 & 99 \\
+Eczema Moderate & 0.8072 & 0.6768 & 0.7363 & 99 \\
+Eczema Severe & 0.8556 & 0.7778 & 0.8148 & 99 \\
+Normal & 0.9780 & 0.8990 & 0.9368 & 99 \\
+Xyz & 0.9706 & 1.0000 & 0.9851 & 99 \\
+\hline
+Macro average (7 classes) & 0.8575 & 0.8211 & 0.8378 & 693 \\
+\hline
+\end{tabular}
+\caption{CNN baseline, flat 8-class metrics (n = 693). Macro average
+computed over the 7 classes with genuine test support; Eczema Mild (0 true
+samples) excluded from the average despite the model occasionally
+predicting it.}
+\label{tab:cnn-extended}
+\end{table}
+
+Disease-level and severity-level metrics, derived from the same flat
+predictions using the taxonomy in Section~\ref{sec:results}, are reported in
+Table~\ref{tab:cnn-derived}. Severity is defined only for Acne/Eczema
+samples ($n=495$); scikit-learn's default macro average for this subset
+additionally includes a fourth, zero-support ``NA'' pseudo-class -- produced
+when a true Acne/Eczema sample is misclassified as Normal or Xyz at the flat
+level -- which drags the reported severity macro-F1 down to 0.5769 despite
+having no true instances. We report both figures for transparency: 0.5769
+when the pseudo-class is included (reflecting cross-disease misclassification
+as part of the severity-grading error budget), and 0.7691 when
+macro-averaging only the three true severity classes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|c|c|c|c|}
+\hline
+Level & Class & Precision & Recall & F1 & Support \\
+\hline
+Disease & Acne & 0.9798 & 0.9798 & 0.9798 & 297 \\
+Disease & Eczema & 0.9655 & 0.9899 & 0.9776 & 198 \\
+Disease & Normal & 0.9780 & 0.8990 & 0.9368 & 99 \\
+Disease & Xyz & 0.9706 & 1.0000 & 0.9851 & 99 \\
+Disease & Macro avg (Acc. 97.40\%) & 0.9735 & 0.9672 & 0.9698 & 693 \\
+\hline
+Severity & Mild & 0.6406 & 0.8283 & 0.7225 & 99 \\
+Severity & Moderate & 0.7670 & 0.6818 & 0.7219 & 198 \\
+Severity & Severe & 0.8836 & 0.8434 & 0.8630 & 198 \\
+Severity & Macro avg, 3 true classes (Acc. 77.58\%) & -- & -- & 0.7691 & 495 \\
+\hline
+\end{tabular}
+\caption{CNN baseline, disease-level and severity-level derived metrics.}
+\label{tab:cnn-derived}
+\end{table}
+
+\subsection{Text-Only Agent Verification}
+
+
+% ------------------------------------------------------------
+% 3a. CLARITY -- Section 4.2 (Dataset Preparation): complete the
+% truncated class list and add the Xyz provenance note.
+% ------------------------------------------------------------
+
+% --- FIND (exact, including the truncation) ---
+%   The CNN classification taxonomy consists of 8 classes: \texttt{Acne\_Mild},
+%   \texttt{Acne\_Moderate}, \texttt{Acne\_Severe}, \texttt{Eczema\_Mild},
+%
+%
+%   The training split has 3,631 images in it and the validation split has 777 images.
+
+% --- REPLACE WITH ---
+The CNN classification taxonomy consists of 8 classes: \texttt{Acne\_Mild},
+\texttt{Acne\_Moderate}, \texttt{Acne\_Severe}, \texttt{Eczema\_Mild},
+\texttt{Eczema\_Moderate}, \texttt{Eczema\_Severe}, \texttt{Normal}, and
+\texttt{Xyz}. The labels \texttt{Normal} and \texttt{Xyz} are inherited
+directly from the source dataset; the dataset does not provide a clinical
+definition for \texttt{Xyz} beyond its use as a distinct, non-Acne,
+non-Eczema image category, and it is reported here as supplied rather than
+assigned a post hoc clinical interpretation.
+
+The training split has 3,631 images in it and the validation split has 777 images.
+
+
+% ------------------------------------------------------------
+% 3b. CLARITY -- Section 4.4 (CNN Baseline): collapse the
+% redundant early-stopping sentence pair into one sentence.
+% Also fixes the missing space ("set.The") and the stray "!".
+% ------------------------------------------------------------
+
+% --- FIND ---
+%   Training was conducted until a maximum of 20 epochs without improvement in
+%   the macro-F1 score on the validation set.The maximum training time was set
+%   to 20 epochs, or until reaching a plateau in the macro-F1 score on the
+%   validation set for 5 epochs.
+
+% --- REPLACE WITH ---
+The CNN was trained for up to 20 epochs, with early stopping applied if
+validation macro-F1 did not improve for 5 consecutive epochs.
+
+% --- FIND (same subsection, a few lines later) ---
+%   The final model has 1,526,056 parameters!
+
+% --- REPLACE WITH ---
+The final model has 1,526,056 parameters.
+
+
+% ------------------------------------------------------------
+% 3c. CLARITY -- Section 5: fix the un-rendered subsection heading
+% ------------------------------------------------------------
+
+% --- FIND (this is plain text, NOT a \subsection command -- it silently
+%            renders as an unformatted sentence in the compiled PDF) ---
+%   Subsection Reproducibility and Output Recording
+
+% --- REPLACE WITH ---
+\subsection{Reproducibility and Output Recording}
+
+
+% ------------------------------------------------------------
+% 3d. CLARITY -- Table 3 ("tab:summary") -- NO CHANGE NEEDED.
+% Verified against source: every row has either a numeric value
+% or an intentional em-dash placeholder for the baseline row.
+% Nothing is missing. Safe to tell the reviewer this directly.
+% ------------------------------------------------------------
+
+
+% ------------------------------------------------------------
+% 4. SIGNIFICANCE -- Section 7 (Analysis and Discussion): new
+% paragraph after "Synthesis", before "This has a direct
+% practical implication...". PENDING TEAM SIGN-OFF (new content).
+% ------------------------------------------------------------
+
+% --- FIND (insert new paragraph directly BEFORE this one) ---
+%   This has a direct practical implication for the growing body of
+%   agentic-AI-for-medical-imaging proposals...
+
+% --- INSERT BEFORE IT ---
+These findings carry a practical implication beyond the verification layer
+itself: the base CNN, evaluated under the same free and resource-constrained
+conditions, remains a strong and cheaply deployable classifier on its own.
+Post-training INT8 dynamic quantization reduces the model's on-disk size by
+1.40$\times$ (5.95 MB $\rightarrow$ 4.24 MB) with no meaningful loss in
+accuracy (82.11\% $\rightarrow$ 82.25\%). Where the agentic verification
+layer fails to improve -- and in the vision-language case, actively harms --
+accuracy under these constraints, the unmodified, quantized CNN represents
+the more defensible investment for resource-constrained dermatological
+triage deployments.
+
+% NOTE: the INT8 model's macro-F1 (previously informally cited as 0.7344) is
+% deliberately omitted above. It reuses the same label set as the FP32
+% evaluation and is likely subject to the identical phantom-class dilution
+% fixed in Table~\ref{tab:cnn-extended}; the per-class breakdown needed to
+% verify a corrected figure was not available. Add it back only if/when
+% someone recomputes it properly.
+
+
+% ------------------------------------------------------------
+% 5. TECHNICAL LIMITATIONS -- Section 8 (Limitation): full
+% replacement, keeping the paper's existing \textbf{...} paragraph
+% style (not a bulleted list). Bracketed cross-refs are placeholders
+% -- see the internal tracker note at the bottom of this file.
+% ------------------------------------------------------------
+
+% --- FIND ---
+%   \section{Limitation}
+%   \label{sec:limitations}
+%
+%   \textbf{Model scale and quantization.} ... [existing five paragraphs] ...
+%   \textbf{Fixed design choices.} The 0.70 confidence gate was set a priori
+%   rather than tuned, and all numbers reflect the final of several CNN
+%   retraining runs forced by infrastructure interruptions; internal
+%   comparisons remain valid, but the absolute baseline is specific to this
+%   trained instance.
+%
+%   \section{Conclusion}
+
+% --- REPLACE WITH ---
+\section{Limitation}
+\label{sec:limitations}
+
+\textbf{Model scale and quantization.} Both agent roles use small models
+(1.5B/3B parameters), and the vision-language model was run in 4-bit (NF4)
+quantization to fit a two-GPU, 15GB-per-GPU budget. The effect of the
+vision-language approach itself cannot be fully separated from the effect of
+quantizing it, and larger open-weight models remain untested.
+
+\textbf{Small sub-analysis samples.} The headline accuracy comparisons
+($n=693$) are adequately powered, but the diagnostic subsets (107 uncertain
+cases; 8 text-only and 68 vision-language disagreements; 33 supported
+overrides) are small and should be read as hypothesis-generating rather than
+independently powered.
+
+\textbf{Same-model Analyst/Critic.} Using one model in two prompted roles
+isolates the effect of a second pass from the confound of a different model,
+but it structurally caps how independent the two verification stages can
+be -- central to the correlated-error diagnosis in
+Section~\ref{sec:discussion}. A dedicated ablation testing heterogeneous
+verifier backbones is reported in Section~[AGENT-DIVERSITY-REF] of this
+revision.
+
+\textbf{Single backbone and domain.} All results pertain to one CNN
+(MobileNetV3-Small) on one task (acne/eczema severity grading);
+generalization to other classifiers or imaging domains is untested.
+
+\textbf{Fixed design choices.} The 0.70 confidence gate was set a priori
+rather than tuned, and all numbers reflect the final of several CNN
+retraining runs forced by infrastructure interruptions; internal comparisons
+remain valid, but the absolute baseline is specific to this trained
+instance. A threshold-sensitivity sweep and a class-resolved (macro-F1)
+comparison across the agentic configurations are reported in
+Section~[THRESHOLD-SENSITIVITY-REF] of this revision.
+
+\textbf{Quantitative calibration metrics.} The claim that small-LLM
+confidence is poorly calibrated (Finding 1, Section~\ref{sec:discussion})
+was initially supported only by a descriptive observation -- Analyst
+confidence never exceeded approximately 0.47 across the 107 gated cases. A
+formal calibration analysis (Expected Calibration Error, Brier score,
+reliability diagram) for the CNN and the LLM/VLM agents is reported in
+Section~[CALIBRATION-REF] of this revision.
+
+\section{Conclusion}
+
+
+% ============================================================
+% INTERNAL TRACKER -- delete this comment block before final compile.
+% Three bracketed placeholders above ([AGENT-DIVERSITY-REF],
+% [THRESHOLD-SENSITIVITY-REF], [CALIBRATION-REF]) need a real
+% \ref{} once the corresponding section exists:
+%   [AGENT-DIVERSITY-REF]        <- Abir's Agent Diversity section label
+%   [THRESHOLD-SENSITIVITY-REF]  <- Tasfia's Threshold Sensitivity section label
+%   [CALIBRATION-REF]            <- First author's calibration (ECE/Brier) section label
+% If any of these doesn't land before submission, delete that
+% trailing sentence and \ref rather than leaving a bracket in the
+% compiled PDF.
+%
+% ALSO FLAG TO TASFIA (not fixed here -- her domain, Threshold Sensitivity):
+% Section 4.5 currently says "The confidence threshold between 0.70 and 0.90
+% will be applied..." but then describes only a single fixed 0.70 threshold.
+% This sentence likely needs rewording once the 0.50-0.90 sweep is added.
+% ============================================================
