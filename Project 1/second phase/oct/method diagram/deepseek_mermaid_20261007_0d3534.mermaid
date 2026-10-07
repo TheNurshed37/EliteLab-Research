@@ -1,0 +1,73 @@
+flowchart LR
+    %% --- STYLES ---
+    classDef default fill:#ffffff,stroke:#333333,stroke-width:1.2px,color:#222222,font-family:Helvetica,Arial,sans-serif,font-size:13px;
+    classDef blueBox fill:#f4f8fd,stroke:#7aa6d6,stroke-width:1.5px,rx:6,ry:6;
+    classDef orangeBox fill:#fdf5f2,stroke:#e6915a,stroke-width:1.5px,rx:6,ry:6;
+    classDef greyBox fill:#f8f9fa,stroke:#a0a0a0,stroke-width:1.5px,rx:6,ry:6;
+    classDef greenBox fill:#f2fcf5,stroke:#5abf7a,stroke-width:1.5px,rx:6,ry:6;
+    classDef diamondNode fill:#fcfcf0,stroke:#d4c25b,stroke-width:1.5px;
+    classDef titleText fill:none,stroke:none,text-align:left,font-size:16px,font-weight:bold;
+    classDef dashedContainer fill:none,stroke:#666666,stroke-width:1.5px,stroke-dasharray: 6 6,rx:8,ry:8;
+
+    %% ==========================================
+    %% PART (a): Verification Pipeline (Horizontal)
+    %% ==========================================
+    subgraph Pipeline ["(a) Verification pipeline, traced with one real test image"]
+        direction LR
+        
+        Img["<b>Skin image</b><br/>224×224<br/>normalized<br/><br/><i>Example:</i><br/>true class<br/>Acne_Mild"]:::blueBox
+        
+        CNN["<b>CNN</b><br/>MobileNetV3-Small<br/>keeps top three classes<br/><br/><i>Example top three:</i><br/>Acne_Mild | 0.58<br/>Acne_Moderate | 0.42<br/>Acne_Severe | 0.0008"]:::blueBox
+        
+        Conf{"<b>Confidence</b><br/>≥ 0.70?<br/><i>0.58: no</i>"}:::diamondNode
+        
+        Analyst["<b>Analyst agent</b><br/>Text: Qwen2.5-3B<br/>VL: Qwen2.5-VL-3B<br/>VL also sees the image<br/><br/><i>Example answer:</i><br/>class: Acne_Severe<br/>confidence: 0.0008<br/>copied from the CNN"]:::orangeBox
+        
+        Critic["<b>Critic agent</b><br/>same model,<br/>separate prompt<br/>checks the change<br/><br/><i>Example decision:</i><br/>support_alternative"]:::orangeBox
+        
+        UseClass["<b>Use</b><br/><b>Analyst</b><br/><b>class</b><br/><br/><i>Acne_Severe</i>"]:::greyBox
+        
+        %% Core Pipeline Flow
+        Img --> CNN --> Conf
+        
+        Conf -- "<b>No</b> (107)" --> Analyst
+        Analyst -- "valid and<br/>differs" --> Critic
+        Critic -- "support_<br/>alternative" --> UseClass
+        
+        %% Routing for 'Keep CNN class'
+        KeepCNN["<b>Keep CNN class</b>"]:::greyBox
+        
+        Conf -- "<b>Yes</b> (586)" --> KeepCNN
+        Analyst -- "agrees<br/>or invalid" --> KeepCNN
+        Critic -- "confirm_<br/>cnn" --> KeepCNN
+        
+        %% Final Label
+        FinalLabel["<b>Final label</b><br/><br/><i>a new error</i>"]:::greenBox
+        
+        UseClass --> FinalLabel
+        KeepCNN --> FinalLabel
+    end
+
+    %% ==========================================
+    %% PART (b): Experiments (Horizontal)
+    %% ==========================================
+    subgraph Experiments ["(b) Experiments and evaluation, all on the same 693 test images"]
+        direction LR
+        
+        subgraph RunGroups [" "]
+            direction TB
+            MainRun["<b>Main run</b><br/>text and VL Analysts,<br/>each with and without Critic<br/>gate sweep, 0.50 to 0.90<br/>gate chosen on validation"]:::blueBox
+            SecondRun["<b>Second run</b><br/>repeat of the VL setup<br/>different Critic: SmolVLM<br/>both Critics must agree<br/>shuffled order, descriptions"]:::orangeBox
+            NoLM["<b>No language model</b><br/>temperature scaling<br/>flip averaging<br/>six alternative gate scores<br/>conformal prediction"]:::greenBox
+        end
+        
+        Eval["<b>Evaluation</b><br/>accuracy, macro F1<br/>fixes against new errors<br/>McNemar, bootstrap CI<br/>ECE, Brier, NLL, AUROC"]:::greyBox
+        
+        MainRun ~~~ SecondRun ~~~ NoLM
+        RunGroups --> Eval
+    end
+
+    %% Apply dashed styling to group containers
+    style Pipeline fill:none,stroke:none
+    style Experiments fill:none,stroke:none
+    style RunGroups fill:none,stroke:#888888,stroke-width:1.5px,stroke-dasharray: 5 5,rx:8,ry:8

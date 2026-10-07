@@ -1,0 +1,180 @@
+<mxfile host="app.diagrams.net" modified="2023-10-27T12:00:00.000Z" agent="Mozilla/5.0" version="22.0.0" type="device">
+  <diagram id="q1_journal_diagram" name="Page-1">
+    <mxGraphModel dx="2000" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ========================================== -->
+        <!-- PART (a): VERIFICATION PIPELINE TITLE      -->
+        <!-- ========================================== -->
+        <mxCell id="titleA" value="&lt;b&gt;(a) Verification pipeline, traced with one real test image&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="600" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- PART (a): MAIN PIPELINE BOXES               -->
+        <!-- ========================================== -->
+        
+        <!-- Skin Image -->
+        <mxCell id="img" value="&lt;b&gt;Skin image&lt;/b&gt;&lt;br&gt;&lt;br&gt;224×224&lt;br&gt;normalized&lt;br&gt;&lt;br&gt;&lt;i&gt;Example:&lt;/i&gt;&lt;br&gt;true class&lt;br&gt;Acne_Mild" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fd;strokeColor=#7aa6d6;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="160" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- CNN -->
+        <mxCell id="cnn" value="&lt;b&gt;CNN&lt;/b&gt;&lt;br&gt;&lt;br&gt;MobileNetV3-Small&lt;br&gt;keeps top three classes&lt;br&gt;&lt;br&gt;&lt;i&gt;Example top three:&lt;/i&gt;&lt;br&gt;Acne_Mild&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;0.58&lt;br&gt;Acne_Moderate 0.42&lt;br&gt;Acne_Severe&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0008" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fd;strokeColor=#7aa6d6;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="240" y="100" width="200" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Confidence Diamond -->
+        <mxCell id="conf" value="&lt;b&gt;Confidence&lt;/b&gt;&lt;br&gt;≥ 0.70?&lt;br&gt;&lt;i&gt;0.58: no&lt;/i&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fcfcf0;strokeColor=#d4c25b;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="480" y="140" width="140" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Analyst Agent -->
+        <mxCell id="analyst" value="&lt;b&gt;Analyst agent&lt;/b&gt;&lt;br&gt;&lt;br&gt;Text: Qwen2.5-3B&lt;br&gt;VL: Qwen2.5-VL-3B&lt;br&gt;VL also sees the image&lt;br&gt;&lt;br&gt;&lt;i&gt;Example answer:&lt;/i&gt;&lt;br&gt;class: Acne_Severe&lt;br&gt;confidence: 0.0008&lt;br&gt;&lt;i&gt;copied from the CNN&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf5f2;strokeColor=#e6915a;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="660" y="100" width="200" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Critic Agent -->
+        <mxCell id="critic" value="&lt;b&gt;Critic agent&lt;/b&gt;&lt;br&gt;&lt;br&gt;same model,&lt;br&gt;separate prompt&lt;br&gt;checks the change&lt;br&gt;&lt;br&gt;&lt;i&gt;Example decision:&lt;/i&gt;&lt;br&gt;support_alternative" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf5f2;strokeColor=#e6915a;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="900" y="100" width="180" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Use Analyst Class -->
+        <mxCell id="useclass" value="&lt;b&gt;Use&lt;/b&gt;&lt;br&gt;&lt;b&gt;Analyst&lt;/b&gt;&lt;br&gt;&lt;b&gt;class&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;i&gt;Acne_Severe&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#a0a0a0;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="130" width="120" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Keep CNN Class (Fallback) -->
+        <mxCell id="keepcnn" value="&lt;b&gt;Keep CNN class&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#a0a0a0;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="560" y="400" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Final Label -->
+        <mxCell id="final" value="&lt;b&gt;Final label&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;i&gt;a new error&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f2fcf5;strokeColor=#5abf7a;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="330" width="140" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- PART (a): ARROWS AND ROUTING                -->
+        <!-- ========================================== -->
+
+        <!-- Img -> CNN -->
+        <mxCell id="edge_img_cnn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="img" target="cnn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CNN -> Conf -->
+        <mxCell id="edge_cnn_conf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="cnn" target="conf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Conf -> Analyst (No) -->
+        <mxCell id="edge_conf_analyst" value="&lt;b&gt;No&lt;/b&gt;&lt;br&gt;(107)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="conf" target="analyst">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Analyst -> Critic -->
+        <mxCell id="edge_analyst_critic" value="valid and&lt;br&gt;differs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="analyst" target="critic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Critic -> Use Class -->
+        <mxCell id="edge_critic_useclass" value="support_&lt;br&gt;alternative" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="critic" target="useclass">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Conf -> Keep CNN (Yes) -->
+        <mxCell id="edge_conf_keep" value="&lt;b&gt;Yes&lt;/b&gt;&lt;br&gt;(586)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="conf" target="keepcnn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Analyst -> Keep CNN (agrees or invalid) -->
+        <mxCell id="edge_analyst_keep" value="agrees&lt;br&gt;or invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="analyst" target="keepcnn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="340" />
+              <mxPoint x="680" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Critic -> Keep CNN (confirm_cnn) -->
+        <mxCell id="edge_critic_keep" value="confirm_&lt;br&gt;cnn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;fontFamily=Helvetica;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="critic" target="keepcnn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Use Class -> Final Label -->
+        <mxCell id="edge_useclass_final" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="useclass" target="final">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1280" y="200" />
+              <mxPoint x="1280" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Keep CNN -> Final Label -->
+        <mxCell id="edge_keep_final" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="keepcnn" target="final">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1280" y="430" />
+              <mxPoint x="1280" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- PART (b): EXPERIMENTS AND EVALUATION TITLE  -->
+        <!-- ========================================== -->
+        <mxCell id="titleB" value="&lt;b&gt;(b) Experiments and evaluation, all on the same 693 test images&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ========================================== -->
+        <!-- PART (b): EXPERIMENT BOXES                  -->
+        <!-- ========================================== -->
+        
+        <!-- Main Run -->
+        <mxCell id="mainrun" value="&lt;b&gt;Main run&lt;/b&gt;&lt;br&gt;&lt;br&gt;text and VL Analysts,&lt;br&gt;each with and without Critic&lt;br&gt;gate sweep, 0.50 to 0.90&lt;br&gt;gate chosen on validation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f8fd;strokeColor=#7aa6d6;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="580" width="200" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Second Run -->
+        <mxCell id="secondrun" value="&lt;b&gt;Second run&lt;/b&gt;&lt;br&gt;&lt;br&gt;repeat of the VL setup&lt;br&gt;different Critic: SmolVLM&lt;br&gt;both Critics must agree&lt;br&gt;shuffled order, descriptions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdf5f2;strokeColor=#e6915a;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="280" y="580" width="200" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- No Language Model -->
+        <mxCell id="nolm" value="&lt;b&gt;No language model&lt;/b&gt;&lt;br&gt;&lt;br&gt;temperature scaling&lt;br&gt;flip averaging&lt;br&gt;six alternative gate scores&lt;br&gt;conformal prediction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f2fcf5;strokeColor=#5abf7a;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="580" width="200" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Evaluation -->
+        <mxCell id="eval" value="&lt;b&gt;Evaluation&lt;/b&gt;&lt;br&gt;&lt;br&gt;accuracy, macro F1&lt;br&gt;fixes against new errors&lt;br&gt;McNemar, bootstrap CI&lt;br&gt;ECE, Brier, NLL, AUROC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#a0a0a0;strokeWidth=2;fontFamily=Helvetica;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="580" width="220" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- Arrow from NoLM to Evaluation -->
+        <mxCell id="edge_nolm_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="nolm" target="eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Dashed Container for Experiments -->
+        <mxCell id="exp_container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;strokeWidth=2;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="720" height="180" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
