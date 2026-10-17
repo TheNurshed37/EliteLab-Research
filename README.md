@@ -1,6 +1,6 @@
 # EliteLab-Research
 I joined as a Research Student at Elite Research Lab.
-There is a competition running on A paper withing 5 days.
+Project 1: There is a competition running on A paper withing 5 days.
 They are taking two sessions per day, 10:00 AM and 9:00 PM Bangladesh time.
 
 OPEN TO EVERYONE FROM ELITELAB
@@ -14,3 +14,10 @@ A research paper, a review, or a systematic literature review are all valid. Thu
 
 FINAL SUBMISSION
 A five-minute video presentation per team, due Sunday 6 September at 5:00 PM, linked in the same sheet. 
+
+Project 2: Project from Journal bid
+#19 npj Digital Medicine - Team 1
+Mentor: @Sowhanur Rahman Nirob
+Members: @nurshed_, @Dr Joyssree, @Tamima Rahman, @Rownak
+
+Open your project and read the draft and the work plan: https://portal.elitelab.ai/projects/cmva5ybd800dpq3dozxuiafrr
