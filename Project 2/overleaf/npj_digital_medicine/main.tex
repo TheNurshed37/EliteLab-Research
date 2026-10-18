@@ -1,0 +1,211 @@
+%% DRAFT PROTOCOL-AND-PLAN MANUSCRIPT: NOTHING HAS BEEN RUN.
+%% Every result cell is \todo{}; no number below about our own experiments exists yet.
+%% Numbers about other work come from journal-analysis/novelty.md or papers.md (comments say where).
+%% Template: Springer Nature sn-jnl.cls (Version 3.1, December 2024) with the sn-nature reference style,
+%% as recommended for Nature Portfolio journals. npj Digital Medicine takes a compiled PDF at first
+%% submission and LaTeX only at acceptance (journal-analysis/journal-profile.md).
+\documentclass[pdflatex,sn-nature]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\raggedbottom
+
+\begin{document}
+
+% Title: <= 15 words, no punctuation (journal-profile.md, content types). 12 words.
+\title[Suspicion-aware sepsis alerting]{Steering intensive care sepsis alerts toward patients clinicians have not yet suspected}
+
+% AUTHORS ARE PLACEHOLDERS ON PURPOSE. At most 4 authors (lab rule).
+\author*[1]{\fnm{\todo{author 1}} \sur{\todo{}}}\email{\todo{corresponding e-mail}}
+\author[1]{\fnm{\todo{author 2}} \sur{\todo{}}}
+\author[1]{\fnm{\todo{author 3}} \sur{\todo{}}}
+\author[1]{\fnm{\todo{author 4}} \sur{\todo{}}}
+\affil*[1]{\orgname{\todo{institution}}, \orgaddress{\city{\todo{city}}, \country{\todo{country}}}}
+
+% Abstract: <= 150 words, no subheadings (Article type). Word count checked in HANDOFF.md.
+\abstract{Sepsis alerts help only if they arrive before clinicians have already acted on a suspicion of infection, yet sepsis models are trained and scored against the consensus onset time, which itself requires that suspicion. We propose unrecognised-risk alerting, a recurrent model trained only on data before the first culture order or antibiotic dose, with a second output that predicts the clinician's next suspicion action; alerts rank risk that clinicians are not yet acting on. Using the de-identified MIMIC-IV database for development and the multi-centre eICU database for external validation, we will compare it with onset-trained neural and tree models, a physiology-only model and bedside scores, at a matched burden of alerts per patient-day. The primary endpoint is the share of septic stays alerted before the first suspicion action. We pre-specify hypotheses, non-inferiority for overall sensitivity and cluster-bootstrap inference, and will report null results.}
+
+\keywords{sepsis, early warning, intensive care, clinical decision support, alert burden, external validation}
+
+\maketitle
+
+%% ===================================================================
+%% Introduction: no subheadings permitted (Article).
+\section{Introduction}\label{sec:intro}
+
+Sepsis is a leading cause of death worldwide \cite{rudd2020}, and delays in treatment are associated with higher mortality \cite{seymour2017}. Machine-learning early-warning systems for sepsis are therefore among the most studied applications of clinical artificial intelligence \cite{moor2021,reyna2020}, and some have been deployed and evaluated prospectively \cite{adams2022}. The usual design trains a model to predict the onset of sepsis under the Third International Consensus Definitions (Sepsis-3) \cite{singer2016,seymour2016} a few hours ahead and reports discrimination and lead time against that onset \cite{tranchellini2026,valan2025}.%
+% source: papers.md P1 (label six hours before onset) and P2 (lead time to meeting sepsis criteria)
+\ This design has a blind spot. Sepsis-3 onset requires a suspicion of infection, operationalised in electronic records as a culture order and an antibiotic, so the clinician usually acts before the label switches on. In a survey of 153 clinicians using real cases, recommended antibiotic start times preceded Sepsis-3 onset by 7.0 hours on average \cite{weissman2024}.%
+% source: novelty.md, closest work 4 (Weissman et al. abstract)
+\ An alert that fires after the team has ordered cultures adds little, however accurate it is.
+
+The size of this problem has been measured once for a proprietary model. When the Epic Sepsis Model was scored only on predictions made before clinicians showed signs of a treatment plan, its area under the receiver operating characteristic curve (AUROC) fell from 0.62 to 0.47 at one academic centre \cite{kamran2024}.%
+% source: novelty.md, closest work 1 (Kamran et al. abstract)
+\ Related work in this journal showed that models trained only on clinician-initiated data can approach full-record performance for hospital outcomes \cite{beaulieujones2021}, and that framing and evaluation choices change apparent performance \cite{lauritsen2021,do2025,tuttle2026}. A recent preprint found that removing care-intensity features barely changed sepsis discrimination at one academic centre but did so more across many community hospitals \cite{dickens2026}.%
+% source: novelty.md, closest work 2 (AUROC drop 0.003 MIMIC-IV vs 0.076 eICU); not quoted numerically here
+\ Recent external validations in npj Digital Medicine measure lead time against the time sepsis criteria are met rather than against the clinician's first action \cite{valan2025}, and treat measurement frequency as a limitation rather than a target \cite{lee2026,wu2026}.%
+% source: papers.md P2, P4, P5
+\ What is missing is a model built for the question a deploying hospital actually has: which patients are becoming septic \emph{and have not yet been recognised}?
+
+We address that question with three contributions, each stated as a hypothesis to be tested rather than a result. First, we replicate the pre-recognition evaluation of Kamran et al.\ \cite{kamran2024} for open, onset-trained models on two public intensive care unit (ICU) databases \cite{johnson2023,pollard2018}. Second, we propose \emph{unrecognised-risk alerting} (URA): a model trained only on the hours before the first suspicion action, with a second output that predicts that action, whose alert score favours patients clinicians are not about to treat. Third, we compare URA with onset-trained and physiology-only models at a matched alert burden, with the share of septic stays alerted before the first suspicion action as the primary endpoint and the loss in overall sensitivity as a pre-specified safety endpoint.
+
+%% ===================================================================
+\section{Results}\label{sec:results}
+% Results have subheadings. Every cell below is a placeholder; nothing has been run.
+
+\subsection{Cohorts and the timing of suspicion}
+Table~\ref{tab:cohort} will describe the development (MIMIC-IV) and external (eICU) cohorts, the incidence of Sepsis-3, and the timing of the first suspicion action relative to Sepsis-3 onset. \todo{numbers from the cohort script; median and interquartile range of onset minus first suspicion action, per database and per eICU hospital stratum.}
+
+\begin{table}[t]
+\caption{Cohort characteristics and timing of the first suspicion action (planned). IQR, interquartile range.}\label{tab:cohort}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & MIMIC-IV (development) & eICU (external) \\
+\midrule
+ICU stays included, $n$ & \todo{} & \todo{} \\
+Hospitals, $n$ & 1 & \todo{} \\
+Sepsis-3 during stay, $n$ (\%) & \todo{} & \todo{} \\
+Suspicion action before onset, $n$ (\%) & \todo{} & \todo{} \\
+Onset minus suspicion, h, median (IQR) & \todo{} & \todo{} \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Pre-suspicion discrimination of onset-trained models (H1)}
+Table~\ref{tab:h1} will report AUROC over all pre-onset predictions and over pre-suspicion predictions only, and their paired difference, for each onset-trained model. \todo{results; report as obtained, including if the difference is null.}
+
+\begin{table}[t]
+\caption{AUROC of onset-trained models over all pre-onset hours versus pre-suspicion hours only (planned). Differences are paired; 95\% confidence intervals (CI) by cluster bootstrap over stays.}\label{tab:h1}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Database & Model & All pre-onset & Pre-suspicion & Difference (95\% CI) \\
+\midrule
+MIMIC-IV & GRU (B1) & \todo{} & \todo{} & \todo{} \\
+ & Temporal CNN (B2) & \todo{} & \todo{} & \todo{} \\
+ & Gradient boosting (B3) & \todo{} & \todo{} & \todo{} \\
+eICU & GRU (B1) & \todo{} & \todo{} & \todo{} \\
+ & Temporal CNN (B2) & \todo{} & \todo{} & \todo{} \\
+ & Gradient boosting (B3) & \todo{} & \todo{} & \todo{} \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Pre-suspicion sensitivity at matched alert burden (H2, H3)}
+Table~\ref{tab:main} gives the primary endpoint for every model at 0.5 alerts per patient-day. Figure~\ref{fig:tradeoff} will show the trade-off between pre-suspicion sensitivity and alert burden. \todo{results.}
+
+\begin{table}[t]
+\caption{Primary and safety endpoints on the external eICU cohort at a matched burden of 0.5 alerts per patient-day (planned). Differences are versus URA; $P$ values two-sided, Holm-adjusted across the five comparisons.}\label{tab:main}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Pre-susp.\ sens.\ (\%) & Overall sens.\ (\%) & PPV (\%) & Adj.\ $P$ \\
+\midrule
+URA (proposed) & \todo{} & \todo{} & \todo{} & -- \\
+B1 GRU, onset-trained & \todo{} & \todo{} & \todo{} & \todo{} \\
+B2 Temporal CNN & \todo{} & \todo{} & \todo{} & \todo{} \\
+B3 Gradient boosting & \todo{} & \todo{} & \todo{} & \todo{} \\
+B4 GRU, physiology only & \todo{} & \todo{} & \todo{} & \todo{} \\
+B5 GRU, censored, one head & \todo{} & \todo{} & \todo{} & \todo{} \\
+qSOFA & \todo{} & \todo{} & \todo{} & \todo{} \\
+SOFA increase & \todo{} & \todo{} & \todo{} & \todo{} \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Cost to overall sensitivity and lead time (H4)}
+\todo{non-inferiority result for overall pre-onset sensitivity (margin 3 percentage points); distribution of lead time of the first alert over the first suspicion action; alerts per 10 patient-days; calibration slope and intercept of the sepsis head.}
+
+\subsection{Sensitivity and subgroup analyses}
+\todo{alternative definitions of the first suspicion action (culture only, antibiotic only, adding lactate order); prediction horizon 12 h; burdens of 0.25 and 1.0 alerts per patient-day; eICU hospitals grouped by size and region; stays from eICU hospitals with no recorded cultures reported separately.}
+
+%% ===================================================================
+%% Discussion: no subheadings, no separate limitations or conclusions section (Article).
+\section{Discussion}\label{sec:discussion}
+
+\todo{Main finding, stated against H1--H4 as they turn out, including null results.}
+
+The design choice at the centre of this study is the clock. Onset-anchored training and evaluation reward a model for recognising patients whom the team is already treating, a concern raised for proprietary models \cite{wong2021,kamran2024} and for clinician-derived data in general \cite{beaulieujones2021}. Anchoring both training and evaluation to the first suspicion action measures something a deploying hospital can act on, and the matched-burden comparison keeps the result tied to the workload that limits every alerting system \cite{valan2025,wu2026}.%
+% source: papers.md P2 (alerts per day) and P5 (false alarm burden)
+
+The approach has limits that the results must be read against. The first suspicion action is reconstructed from orders and administrations, whose recording differs between hospitals; we therefore report three definitions and treat eICU hospitals with sparse culture data separately. Because Sepsis-3 onset needs a culture and an antibiotic \cite{singer2016}, some septic patients have no pre-suspicion window by construction, a form of the label circularity noted for automatically derived sepsis labels \cite{schamoni2019}; we report how many. URA may move alerts away from patients the team is about to treat, which is why overall sensitivity is a pre-specified non-inferiority endpoint. Both databases are from the United States and are retrospective; the effect of any alert on care can be established only prospectively \cite{adams2022}. Finally, if little physiological signal precedes clinical suspicion in these data, as one analysis of a single academic centre suggests \cite{dickens2026}, the main contribution becomes an upper bound on what open ICU sepsis models can add, which we will report as such.
+
+%% ===================================================================
+\section{Methods}\label{sec:methods}
+
+\subsection{Data sources}
+We will use the Medical Information Mart for Intensive Care IV (MIMIC-IV, version 3.1) \cite{johnson2023} for development and internal testing, and the eICU Collaborative Research Database (version 2.0) \cite{pollard2018} for external testing; both are distributed through PhysioNet \cite{goldberger2000}. Access to both requires credentialing, CITI ``Data or Specimens Only Research'' training and the PhysioNet Credentialed Health Data Use Agreement 1.5.0 (https://physionet.org/content/mimiciv/3.1/ and https://physionet.org/content/eicu-crd/2.0/, checked 2026-10-06). Data will be harmonised with the open ricu/YAIB pipeline \cite{bennett2023,vandewater2023}, as in recent multi-database sepsis work \cite{tranchellini2026}; another externally validated a model of deterioration in septic patients on MIMIC-III and eICU \cite{zhang2026}.%
+% source: papers.md P1 (YAIB) and P3 (MIMIC-III and eICU external validation)
+% source: papers.md P1 (YAIB harmonisation)
+
+\subsection{Cohort, outcome and time anchors}
+Adult ICU stays are included; stays with Sepsis-3 onset or a first suspicion action within 4 hours of admission are excluded. Sepsis-3 onset follows the YAIB definition: suspicion of infection (body-fluid culture and systemic antibiotic within the standard windows) together with an increase in the Sequential Organ Failure Assessment (SOFA) score \cite{vincent1996} of at least 2 points \cite{singer2016,vandewater2023}. The first suspicion action $t_c$ of a stay is the earliest body-fluid culture order or systemic antibiotic administration. Sensitivity analyses use culture only, antibiotic only, and the addition of a lactate order, following the treatment-plan indicators of Kamran et al.\ \cite{kamran2024}. The pre-suspicion window of a septic stay is $[\,t_s-48\,\mathrm{h},\ \min(t_c,t_s))$, where $t_s$ is Sepsis-3 onset. \todo{author decision: whether stays whose first suspicion action follows onset are kept.}
+
+\subsection{Inputs}
+Hourly vital signs, laboratory values and static characteristics from the YAIB feature set over the first seven days, forward-filled, with a missingness indicator per variable \cite{vandewater2023,tranchellini2026}. Model B4 removes the missingness indicators and all measurement-count or time-since-measurement inputs (care-process inputs).
+
+\subsection{Proposed model: unrecognised-risk alerting}
+A gated recurrent unit (GRU) encoder \cite{cho2014} maps the history to a state $h_t$ at each hour $t$. Two heads are trained jointly:
+\begin{align}
+p_s(t) &= \Pr\big(t_s \in (t, t+H] \mid h_t\big), \\
+p_c(t) &= \Pr\big(t_c \in (t, t+H] \mid h_t,\ t < t_c\big),
+\end{align}
+with $H=6$ hours (12 hours as sensitivity analysis). Training uses only hours $t<t_c$ of every stay (septic or not), so the encoder is never rewarded for recognising a patient whose evaluation has started. The loss is the sum of the two binary cross-entropies. The alert score is
+\begin{equation}
+u_\lambda(t) = \operatorname{logit} p_s(t) - \lambda\,\operatorname{logit} p_c(t), \qquad \lambda \ge 0,
+\end{equation}
+which raises patients at sepsis risk whom the team is unlikely to evaluate soon. $\lambda$ is selected on the MIMIC-IV validation split only, to maximise pre-suspicion sensitivity at the matched burden, then frozen. Alerts use an 8-hour snooze after firing, following a deployed system \cite{valan2025}.%
+% source: papers.md P2 (8 h snooze)
+
+\subsection{Comparators}
+B1, a GRU trained on all pre-onset hours to predict onset within $H$ hours; B2, a temporal convolutional network \cite{bai2018}; B3, gradient-boosted trees (XGBoost) \cite{chen2016} on hourly summary features; B4, B1 without care-process inputs; B5, B1 trained with censoring at $t_c$ but without the suspicion head ($\lambda=0$); and the bedside scores qSOFA and SOFA change \cite{seymour2016,vincent1996}. All models use the same inputs (except B4), splits and tuning budget.
+
+\subsection{Splits and burden matching}
+MIMIC-IV stays are split by patient into training, validation and test sets \todo{proportions and whether the split is temporal, by anchor year group}. eICU is used only for testing. For every model the alert threshold is set on the MIMIC-IV validation split to give 0.5 alerts per patient-day (sensitivity analyses at 0.25 and 1.0), and is then applied unchanged to both test sets. \todo{author decision: whether a site-specific threshold recalibration arm is added for eICU.}
+
+\subsection{Endpoints}
+Primary: pre-suspicion sensitivity, the proportion of septic stays with at least one alert in the pre-suspicion window. Safety: overall sensitivity, the proportion of septic stays with at least one alert in $[t_s-48\,\mathrm{h}, t_s)$. Secondary: AUROC and area under the precision-recall curve over pre-suspicion predictions; positive predictive value; alerts per 10 patient-days; lead time of the first alert over $t_c$; calibration of $p_s$ \cite{vancalster2019}; decision-curve net benefit \cite{vickers2006}.
+
+\subsection{Hypotheses}
+H1: for B1--B3, AUROC over pre-suspicion predictions is lower than over all pre-onset predictions on both databases (supported if the 95\% CI of the paired difference excludes zero). H2 (primary): on eICU, URA's pre-suspicion sensitivity exceeds that of B1 by at least 5 percentage points with Holm-adjusted $P<0.05$. H3: B4 recovers less of that difference than URA. H4: URA's overall sensitivity is non-inferior to B1 with a margin of 3 percentage points (lower bound of the one-sided 97.5\% CI). Thresholds were fixed in the protocol before any test-set result \todo{date of author approval; register the protocol on OSF before data access}.
+
+\subsection{Statistics and reproducibility}
+The unit of analysis is the ICU stay. Confidence intervals and $P$ values for paired differences between models come from a cluster bootstrap over stays (2,000 resamples), with a second bootstrap over hospitals on eICU; tests are two-sided at $\alpha=0.05$, exact $P$ values are reported, and the five primary comparisons (URA versus B1--B5) are adjusted by Holm's method. H4 uses a one-sided 97.5\% CI against the margin. Each neural model is trained with five seeds; the main tables use the seed-averaged score and the range is reported. Distributions are shown with individual points or box plots, not bar charts. Reporting follows TRIPOD+AI \cite{collins2024}. \todo{sample-size justification from the expected number of septic stays with a pre-suspicion window.}
+
+\subsection{Ethics}
+This is a secondary analysis of de-identified data released under the data use agreements above. The source databases were collected and de-identified under approvals described in their data descriptors \cite{johnson2023,pollard2018}. \todo{statement from the authors' institution confirming that no further approval is required, or the exemption reference; journal policy requires the ethics basis to be stated for human data.}
+
+\subsection{Use of large language models}
+A large language model (Claude Opus 5.5, Anthropic) was used to search and summarise literature, to draft this protocol and to suggest analysis options. All suggestions, citations and statements were checked by the authors, who take responsibility for the content. \todo{final wording by the authors.}
+
+\subsection{Code availability}
+\todo{repository URL}. All code for cohort extraction, time anchors, models and statistics will be released under an open licence; no patient-level data will be redistributed.
+
+\backmatter
+
+\section*{Data availability}
+MIMIC-IV and eICU-CRD are available from PhysioNet to credentialed users who complete the required training and sign the data use agreement (https://physionet.org/content/mimiciv/3.1/; https://physionet.org/content/eicu-crd/2.0/). Derived data cannot be shared under that agreement; the code to regenerate them will be public.
+
+\bmhead{Acknowledgements}
+\todo{funding statement in the journal's form, including the funder's role, or ``This study received no funding.''}
+
+\bmhead{Author contributions}
+\todo{contributions by initials for every author.}
+
+\bmhead{Competing interests}
+\todo{statement for every author.}
+
+\bibliography{refs}
+
+%% Figure legends after the references (submission guidelines).
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}\todo{figure: trade-off curves, no data drawn}\vspace{2em}}}
+\caption{\textbf{Pre-suspicion sensitivity against alert burden (planned).} \textbf{a} MIMIC-IV test set. \textbf{b} eICU external set. Lines show each model as the alert threshold varies; the vertical dashed line marks the pre-specified burden of 0.5 alerts per patient-day. Shaded bands are 95\% cluster-bootstrap confidence intervals. \todo{to be drawn from results.}}\label{fig:tradeoff}
+\end{figure}
+
+\end{document}
