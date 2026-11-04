@@ -1,0 +1,73 @@
+
+% 1. LITERATURE REVIEW / RELATED WORK ADDITIONS (Insert into Section 3)
+
+\subsection{Multi-Agent Calibration and Diversity}
+\label{sec:related_calibration_diversity}
+While multi-agent debate \cite{du2023improving} and tool-augmented critiquing \cite{gou2023critic} have shown promise in general-domain text reasoning, ungrounded verification layers often suffer from intrinsic self-correction collapse \cite{huang2023large}. Recent literature establishes that multi-agent verification succeeds primarily when paired with deliberate \textit{agent diversity} and \textit{explicit confidence calibration}:
+\begin{itemize}
+    \item \textbf{Calibration in Multi-Agent VQA:} Pandey et al. introduce \textsc{AlignVQA} \cite{pandey2025alignvqa}, showing that uncalibrated vision-language models (VLMs) frequently output overconfident, degenerate verifications in visual question answering. \textsc{AlignVQA} addresses this by orchestrating heterogeneous specialist agents across distinct prompting regimes, moderated by generalist verifiers to yield calibrated posterior uncertainty estimates.
+    \item \textbf{Consistency-Aware Verification:} In the medical QA domain, \textsc{MARC} \cite{jon2026consistency} demonstrates that pooling diverse specialist agents with independent perspectives mitigates overconfident hallucination. By enforcing a two-phase consistency verification routine, \textsc{MARC} derives a calibrated reliability index that prevents harmful overrides.
+\end{itemize}
+In contrast to \textsc{AlignVQA} and \textsc{MARC}, the primary pipeline in this work evaluates a homogeneous, same-backbone configuration (Qwen2.5-3B for text; Qwen2.5-VL-3B for vision) to cleanly isolate the second-pass prompt effect from parameter-scale confounds. As our empirical findings show, omitting architectural diversity leads the Critic to share the Analyst's systematic perceptual blind spots, precipitating a destructive $\approx 4:1$ harm-to-benefit ratio.
+
+\subsection{Structured Visual Reasoning and Cascades}
+\label{sec:related_cascades}
+Monolithic, single-pass VLM classification often fails on fine-grained visual tasks. Two structured paradigms have recently emerged:
+\begin{itemize}
+    \item \textbf{Aspect-Decomposed Evidence Gathering:} Seo et al. propose \textsc{MARIC} (\textit{Multi-Agent Reasoning for Image Classification}) \cite{seo2025maric}, which decomposes image recognition into an Outliner Agent for global context, multiple parallel Aspect Agents focusing on orthogonal visual attributes (e.g., border irregularity, lesion morphology, erythema color variance), and a Reasoning Agent that aggregates visual findings via reflection.
+    \item \textbf{Coarse-to-Fine Cascaded Inference:} Wei proposes \textsc{CascadeVLM} \cite{wei2024cascadevlm}, demonstrating that small open VLMs struggle when tasked with simultaneously localizing subtle features and discriminating across wide label sets. \textsc{CascadeVLM} integrates a lightweight visual encoder (e.g., CLIP) for top-$k$ candidate pruning alongside entropy-based routing, invoking the autoregressive VLM only on genuinely ambiguous boundary cases.
+\end{itemize}
+
+\subsection{Dermatology-Focused VLM Evaluation}
+\label{sec:related_derm_vlm}
+Evaluating VLMs in dermatology presents challenges distinct from natural image benchmarks. While lightweight deep CNNs achieve high clinical diagnostic accuracy on standardized skin datasets \cite{sadik2023depth, badr2025multi, gulzar2025scnet}, zero-shot and prompted open-weight VLMs exhibit severe performance drops on clinical severity grading:
+\begin{itemize}
+    \item Recent studies assessing the Eczema Area and Severity Index (EASI) and Investigator's Global Assessment (IGA) demonstrate that small open-weight VLMs ($\le 7\text{B}$) lack the morphological sensitivity required to separate contiguous severity gradations (e.g., \textit{Eczema Moderate} vs. \textit{Eczema Severe}) \cite{bang2021automated, watanabe2025deep}.
+    \item When deployed without extensive domain fine-tuning or clinical exemplar grounding, quantized small VLMs (such as 4-bit NF4 Qwen2.5-VL-3B) exhibit pronounced prompt sensitivity, token ordering bias, and uncalibrated overconfidence on dermatological lesions.
+\end{itemize}
+
+
+
+% 2. DISCUSSION & MECHANISTIC ANALYSIS (Insert / Expand in Section 7)
+
+
+\subsection{Agent Diversity: Correlated-Error Decomposition}
+\label{sec:analysis_diversity}
+A primary design choice of this study was employing identical model backbones for both the Analyst and the Critic. While this eliminates model capacity as an experimental confound, it mathematically induces \textbf{correlated perceptual failure}.
+
+Formally, consider a low-confidence input image $x$ with true label $y^*$. Let the base CNN yield top-1 prediction $\hat{y}_{\text{CNN}} \neq y^*$. When routed to the agentic verification pipeline, the Analyst agent $f_{\theta}(x)$ and Critic agent $g_{\theta}(x)$ operate under identical shared weights $\theta$:
+\begin{equation}
+    \hat{y}_{\text{Analyst}} \sim P(y \mid x, \mathcal{T}_{\text{Analyst}}; \theta), \quad 
+    \hat{y}_{\text{Critic}} \sim P(y \mid x, \mathcal{T}_{\text{Critic}}, \hat{y}_{\text{Analyst}}; \theta)
+\end{equation}
+Because both verification stages share latent representations and attention geometry, their error distributions are statistically coupled:
+\begin{equation}
+    \mathbb{E}_{x}\left[\mathbb{I}(\hat{y}_{\text{Analyst}} \neq y^*) \cdot \mathbb{I}(\hat{y}_{\text{Critic}} = \hat{y}_{\text{Analyst}})\right] \gg \mathbb{E}_{x}\left[\mathbb{I}(\hat{y}_{\text{Analyst}} \neq y^*)\right] \cdot \mathbb{E}_{x}\left[\mathbb{I}(\hat{y}_{\text{Critic}} = \hat{y}_{\text{Analyst}})\right]
+\end{equation}
+Across 68 multimodal disagreement cases, the Critic affirmed the Analyst's alternative in 33 instances, overturning 20 correct CNN baseline predictions while providing only 5 genuine corrections. As evidenced by heterogeneous verification frameworks \cite{pandey2025alignvqa, marc2026consistency}, performance recovery strictly requires breaking this coupling via:
+\begin{enumerate}
+    \item \textbf{Cross-Family Backbones:} Pairing an autoregressive multimodal model (e.g., Qwen2.5-VL) with an encoder-based contrastive model (e.g., BiomedCLIP) or an independent architecture family (e.g., Llama-3.2-Vision).
+    \item \textbf{Orthogonal Aspect Roles:} Structuring agents into specialized roles following \textsc{MARIC} \cite{seo2025maric} (e.g., lesion boundary extraction vs. erythema intensity grading) rather than relying on ungrounded holistic critiques.
+\end{enumerate}
+
+\subsection{Visual Grounding and Candidate Space Restrictions}
+\label{sec:analysis_grounding}
+Our empirical findings reveal two critical structural constraints inherent to constrained verification pipelines:
+\begin{enumerate}
+    \item \textbf{Top-$k$ Candidate Preclusion:} Restricting the agent to the CNN's top-3 predictions introduces an unrecoverable error floor when the ground-truth label lies outside this candidate set. Among the 107 gated uncertain cases ($\text{top-1} < 0.70$), the ground-truth label $y^*$ fell outside the top-3 predictions in 13 cases ($12.15\%$). Conditioning verifier prompts strictly on top-3 logits precluded genuine recovery for these samples by design.
+    \item \textbf{Clinical Exemplar Grounding vs. Label-Preference Bias:} Dermatological severity assessment relies on explicit morphological criteria (e.g., papule/pustule counts and plaque thickness in Hayashi and IGA criteria \cite{shaik2025experimental, watanabe2025deep}). Supplying raw images to small VLMs without clinical definitions or exemplar prototypes triggered severe label preferences—most notably a propensity to default to \texttt{Acne\_Severe} ($5$ of $8$ text overrides).
+    \item \textbf{Positional Sensitivity and Output Compliance:} Small quantized VLMs exhibit sensitivity to class listing order. Inverting the prompt candidate order shifted output class marginals by $7.4\%$. While deterministic greedy decoding ($\text{temperature} = 0$) prevented JSON syntax malformations, semantic out-of-vocabulary class predictions occurred in $4.2\%$ of ungated runs, requiring automated fallback to the baseline CNN top-1 prediction.
+\end{enumerate}
+
+\subsection{Simpler Uncertainty-Handling Baselines}
+\label{sec:baselines_comparison}
+The substantial computational overhead and performance degradation of local agentic verification emphasize the need to benchmark against standard statistical uncertainty baselines before deploying agent layers:
+\begin{itemize}
+    \item \textbf{Post-Hoc Temperature Scaling:} Optimizing a single scalar $T > 0$ over validation negative log-likelihood ($\hat{p}_i = e^{z_i / T} / \sum_j e^{z_j / T}$) aligns softmax scores with true empirical accuracy, serving as a computationally negligible prerequisite for any confidence-gated pipeline.
+    \item \textbf{Dirichlet Calibration:} Extends post-hoc calibration to class-dependent distortions across multi-class dermatological categories without retraining the underlying feature extractor.
+    \item \textbf{Split Conformal Prediction:} Instead of forcing hard single-label classification on uncertain images ($p_{\max} < 0.70$), conformal prediction generates a set of candidates $C(x) \subseteq \mathcal{Y}$ satisfying a rigorous marginal coverage guarantee:
+    \begin{equation}
+        \mathbb{P}(y^* \in C(x)) \ge 1 - \alpha
+    \end{equation}
+    Ambiguous samples yielding $|C(x)| > 1$ can be cleanly flagged for human clinical triage or escalated to a diverse verification committee, bypassing the risks of miscalibrated verifier overrides.
+\end{itemize}
