@@ -1,0 +1,46 @@
+# Task Distribution — Sepsis Research Project
+
+## 1. Nurshed — Cohort & Clinical Data
+
+* Review cohort-related literature.
+* Define cohort inclusion and exclusion criteria.
+* Define the first clinical suspicion event (`t_c`).
+* Contact the institutional ethics committee.
+* Obtain written ethics confirmation or exemption reference.
+* Prepare cohort-related Methods content.
+* Provide clinical input for endpoint definitions and hypotheses.
+
+## 2. Tamima — Model Development
+
+* Review existing model methodologies.
+* Evaluate whether to adopt URA.
+* Define model architecture and prediction strategy.
+* Finalize model configurations.
+* Define model-related hypotheses.
+* Document the three random seeds.
+* Ensure the experiments follow the approved study design without adding new experimental arms.
+
+## 3. Rownak — Evaluation & Statistics
+
+* Review Dickens (2026) results tables.
+* Review relevant evaluation metrics.
+* Confirm the alert burden of 0.5 alerts/patient-day.
+* Propose H2 (5 percentage points) and H4 (3 percentage points) thresholds.
+* Lead the statistical discussion and finalization of H1–H4 with the team.
+* Define primary, safety, and secondary endpoints with clinical and model-related input.
+* Specify burden matching and statistical analysis.
+* Confirm 2,000 bootstrap resamples and Holm correction.
+* Prepare the sample-size justification.
+
+## 4. Joyssree — Writing & Research Coordination
+
+* Coordinate literature searches across the required research databases.
+* Read Kamran et al. (2024) and Beaulieu-Jones et al. (2021) in full and coordinate relevant team contributions.
+* Collect and organize literature findings from all members.
+* Update `novelty.md` and write the novelty conclusion.
+* Maintain `HANDOFF.md` with dated research decisions and supervisor approvals.
+* Write and integrate the Ethics section using Nurshed's official confirmation.
+* Integrate the research protocol and Methods sections.
+* Coordinate protocol review and approval by all members.
+* Freeze and register the protocol on OSF.
+* Add the OSF registration link and date to `HANDOFF.md`.
