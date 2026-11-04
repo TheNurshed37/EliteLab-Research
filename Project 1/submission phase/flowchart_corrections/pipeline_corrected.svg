@@ -1,0 +1,101 @@
+<svg viewBox="0 0 1700 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Corrected verification pipeline: the CNN classifies an image, routes uncertain cases through a text or vision-language Analyst and Critic, and a Coordinator rule fixes the final label; the image reaches both the Analyst and the Critic in the vision-language setups.">
+<rect x="0" y="0" width="1700" height="1000" fill="#FFFFFF"/>
+<defs>
+<marker id="arrowFlow" viewBox="0 0 10 10" refX="9" refY="5"
+        markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/></marker>
+<marker id="arrowKeep" viewBox="0 0 10 10" refX="9" refY="5"
+        markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+<marker id="arrowUse" viewBox="0 0 10 10" refX="9" refY="5"
+        markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#C2680D"/></marker>
+<marker id="arrowImg" viewBox="0 0 10 10" refX="9" refY="5"
+        markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#2E5C8A"/></marker>
+</defs>
+<rect x="40" y="60" width="290" height="200" rx="16" fill="#EAF2FB" stroke="#2E5C8A" stroke-width="2.5"/>
+<text x="185.0" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F2A33">Skin image</text>
+<text x="185.0" y="138" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">693 public test</text>
+<text x="185.0" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">images of acne and</text>
+<text x="185.0" y="186" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">eczema severity</text>
+<rect x="390" y="60" width="290" height="200" rx="16" fill="#EAF2FB" stroke="#2E5C8A" stroke-width="2.5"/>
+<text x="535.0" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F2A33">CNN classifier</text>
+<text x="535.0" y="138" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">MobileNetV3-Small</text>
+<text x="535.0" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">Outputs the top three</text>
+<text x="535.0" y="186" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">classes and probabilities</text>
+<rect x="740" y="60" width="290" height="200" rx="16" fill="#FDF6D8" stroke="#9A7B17" stroke-width="2.5"/>
+<text x="885.0" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F2A33">Confidence gate</text>
+<text x="885.0" y="138" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">Top probability</text>
+<text x="885.0" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">at least 0.70?</text>
+<rect x="1090" y="60" width="290" height="200" rx="16" fill="#E3F2E3" stroke="#2E7D4F" stroke-width="2.5"/>
+<text x="1235.0" y="100" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F2A33">Final label</text>
+<text x="1235.0" y="138" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">One class for</text>
+<text x="1235.0" y="162" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">each image</text>
+<rect x="40" y="650" width="290" height="200" rx="16" fill="#FBE8D7" stroke="#B5651D" stroke-width="2.5"/>
+<text x="185.0" y="690" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F2A33">Analyst agent</text>
+<text x="185.0" y="728" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1F2A33">Picks one of the</text>
+<text x="185.0" y="752" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1F2A33">top three CNN classes</text>
+<text x="185.0" y="776" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1F2A33">Text: Qwen2.5-3B-Instruct</text>
+<text x="185.0" y="800" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1F2A33">sees CNN outputs only</text>
+<text x="185.0" y="824" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1F2A33">VL: Qwen2.5-VL-3B-Instruct</text>
+<text x="185.0" y="848" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1F2A33">sees outputs and image</text>
+<rect x="390" y="650" width="290" height="200" rx="16" fill="#FDF6D8" stroke="#9A7B17" stroke-width="2.5"/>
+<text x="535.0" y="690" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F2A33">Valid answer?</text>
+<text x="535.0" y="728" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">Is it valid and</text>
+<text x="535.0" y="752" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">different from the</text>
+<text x="535.0" y="776" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">CNN class?</text>
+<rect x="740" y="650" width="290" height="200" rx="16" fill="#FBE8D7" stroke="#B5651D" stroke-width="2.5"/>
+<text x="885.0" y="690" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F2A33">Critic agent</text>
+<text x="885.0" y="728" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">Same model as the</text>
+<text x="885.0" y="752" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">Analyst, own prompt</text>
+<text x="885.0" y="776" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">Judges whether the</text>
+<text x="885.0" y="800" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="16.5" fill="#1F2A33">change is supported</text>
+<rect x="1090" y="650" width="290" height="200" rx="16" fill="#FBE8D7" stroke="#B5651D" stroke-width="2.5"/>
+<text x="1235.0" y="690" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="19" fill="#1F2A33">Critic decision</text>
+<text x="1235.0" y="728" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="600" font-size="16.5" fill="#1F2A33">confirm_cnn</text>
+<text x="1235.0" y="752" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="600" font-size="16.5" fill="#1F2A33">support_alternative</text>
+<line x1="330" y1="160.0" x2="390" y2="160.0" stroke="#1F2937" stroke-width="2.6" marker-end="url(#arrowFlow)"/>
+<line x1="680" y1="160.0" x2="740" y2="160.0" stroke="#1F2937" stroke-width="2.6" marker-end="url(#arrowFlow)"/>
+<line x1="330" y1="750.0" x2="390" y2="750.0" stroke="#1F2937" stroke-width="2.6" marker-end="url(#arrowFlow)"/>
+<line x1="1030" y1="750.0" x2="1090" y2="750.0" stroke="#1F2937" stroke-width="2.6" marker-end="url(#arrowFlow)"/>
+<line x1="680" y1="750.0" x2="740" y2="750.0" stroke="#1F2937" stroke-width="2.6" marker-end="url(#arrowFlow)"/>
+<text x="710.0" y="632" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="15" fill="#1F2937">Yes</text>
+<line x1="885.0" y1="60" x2="885.0" y2="20" stroke="#6B7280" stroke-width="2.6"/>
+<line x1="885.0" y1="20" x2="1235.0" y2="20" stroke="#6B7280" stroke-width="2.6"/>
+<line x1="1235.0" y1="20" x2="1235.0" y2="60" stroke="#6B7280" stroke-width="2.6" marker-end="url(#arrowKeep)"/>
+<text x="1060.0" y="12" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="16" fill="#6B7280">Yes: 586 images. Keep CNN class.</text>
+<line x1="885.0" y1="260" x2="885.0" y2="330" stroke="#1F2937" stroke-width="2.6"/>
+<line x1="885.0" y1="330" x2="290" y2="330" stroke="#1F2937" stroke-width="2.6"/>
+<line x1="290" y1="330" x2="290" y2="650" stroke="#1F2937" stroke-width="2.6" marker-end="url(#arrowFlow)"/>
+<text x="815.0" y="320" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="16" fill="#1F2937">No: 107 images</text>
+<line x1="185.0" y1="260" x2="185.0" y2="460" stroke="#2E5C8A" stroke-width="2.6" stroke-dasharray="9,7"/>
+<line x1="185.0" y1="460" x2="100" y2="460" stroke="#2E5C8A" stroke-width="2.6" stroke-dasharray="9,7"/>
+<line x1="100" y1="460" x2="100" y2="650" stroke="#2E5C8A" stroke-width="2.6" stroke-dasharray="9,7" marker-end="url(#arrowImg)"/>
+<line x1="185.0" y1="460" x2="885.0" y2="460" stroke="#2E5C8A" stroke-width="2.6" stroke-dasharray="9,7"/>
+<line x1="885.0" y1="460" x2="885.0" y2="650" stroke="#2E5C8A" stroke-width="2.6" stroke-dasharray="9,7" marker-end="url(#arrowImg)"/>
+<text x="335" y="450" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="15.5" fill="#2E5C8A">Image (VL only)</text>
+<line x1="535.0" y1="650" x2="535.0" y2="540" stroke="#6B7280" stroke-width="2.6"/>
+<line x1="535.0" y1="540" x2="1150" y2="540" stroke="#6B7280" stroke-width="2.6"/>
+<text x="842.5" y="530" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="15.5" fill="#6B7280">No or invalid. Keep CNN class.</text>
+<line x1="1150" y1="650" x2="1150" y2="540" stroke="#6B7280" stroke-width="2.6"/>
+<line x1="1150" y1="260" x2="1150" y2="650" stroke="#6B7280" stroke-width="2.6" marker-end="url(#arrowKeep)"/>
+<text x="1136" y="455.0" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="15.5" fill="#6B7280">Confirms CNN.</text>
+<text x="1136" y="475.0" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="15.5" fill="#6B7280">Keep CNN class.</text>
+<line x1="1320" y1="260" x2="1320" y2="650" stroke="#C2680D" stroke-width="2.6" marker-end="url(#arrowUse)"/>
+<text x="1334" y="455.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="15.5" fill="#C2680D">Supports change.</text>
+<text x="1334" y="475.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="15.5" fill="#C2680D">Use Analyst class.</text>
+<line x1="60" y1="890" x2="120" y2="890" stroke="#6B7280" stroke-width="3"/>
+<polygon points="120,885 132,890 120,895" fill="#6B7280"/>
+<text x="144" y="895" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="15.5" fill="#1F2A33">Keep CNN class</text>
+<line x1="314.4" y1="890" x2="374.4" y2="890" stroke="#C2680D" stroke-width="3"/>
+<polygon points="374.4,885 386.4,890 374.4,895" fill="#C2680D"/>
+<text x="398.4" y="895" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="15.5" fill="#1F2A33">Use Analyst class</text>
+<line x1="594.5999999999999" y1="890" x2="654.5999999999999" y2="890" stroke="#2E5C8A" stroke-width="3" stroke-dasharray="9,7"/>
+<polygon points="654.5999999999999,885 666.5999999999999,890 654.5999999999999,895" fill="#2E5C8A"/>
+<text x="678.5999999999999" y="895" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="15.5" fill="#1F2A33">Image input (VL setups only)</text>
+<rect x="969.3999999999999" y="876" width="34" height="26" rx="6" fill="#FDF6D8" stroke="#9A7B17" stroke-width="2"/>
+<text x="1013.3999999999999" y="895" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="15.5" fill="#1F2A33">Decision</text>
+<text x="40" y="945" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="500" font-size="15.5" fill="#1F2A33">Setups without a Critic — VL: any valid disagreement replaces the CNN class directly.</text>
+<text x="40" y="969" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-weight="500" font-size="15.5" fill="#1F2A33">Text-only: a disagreement replaces the CNN class only if the Analyst's self-reported confidence is at least 0.50.</text>
+</svg>
