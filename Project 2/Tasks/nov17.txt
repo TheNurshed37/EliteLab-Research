@@ -1,0 +1,5 @@
+For the November 17 task (MIMIC-IV and eICU cohort construction using YAIB/ricu), I think Nurshed vaia should primarily lead this task, as it mainly involves cohort construction, clinical inclusion/exclusion criteria, Sepsis-3 onset, and first suspicion time (t_c), which align with the Cohort & Clinical Data responsibility. Tamima can provide technical support for the YAIB/ricu pipeline and data-processing scripts if needed.
+
+Also, I suggest that everyone maintain a separate Word document containing their assigned tasks, work progress, analysis, important findings, and relevant references. This will help us review everyone's contributions, combine the results, avoid missing important details, and eventually integrate everything into our research manuscript. Once we complete our individual tasks, we can review and merge all the documented work into a research document.
+
+Also, please make sure to complete any pending tasks from our previous assignments before moving on to the next ones.Because we can't leave any task incomplete
