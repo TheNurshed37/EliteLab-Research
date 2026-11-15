@@ -1,0 +1,36 @@
+source,metric,value
+eicu,ICU stays (final cohort),4
+eicu,patients,4
+eicu,hospitals,2
+eicu,"age, median [IQR]","70.0 [70.0, 70.0]"
+eicu,"ICU length of stay, h, median [IQR]","200.0 [200.0, 200.0]"
+eicu,Sepsis-3 n,2
+eicu,Sepsis-3 %,50.0
+eicu,[main] stays with t_c,3
+eicu,[main] stays with t_c < 4 h (variants only; not excluded),0
+eicu,[main] septic stays with t_c,2
+eicu,"[main] septic stays, t_c before onset (n)",2
+eicu,"[main] septic stays, t_c before onset (% of septic with t_c)",100.0
+eicu,"[main] onset minus t_c, h, median [IQR] (septic with t_c)","8.0 [7.0, 9.0]"
+eicu,"[main] septic stays, t_c at or after onset (n)",0
+eicu,[main] septic stays with no t_c,0
+eicu,[culture-only] stays with t_c,1
+eicu,[culture-only] stays with t_c < 4 h (variants only; not excluded),0
+eicu,[culture-only] septic stays with t_c,1
+eicu,"[culture-only] septic stays, t_c before onset (n)",1
+eicu,"[culture-only] septic stays, t_c before onset (% of septic with t_c)",100.0
+eicu,"[culture-only] onset minus t_c, h, median [IQR] (septic with t_c)","10.0 [10.0, 10.0]"
+eicu,"[culture-only] septic stays, t_c at or after onset (n)",0
+eicu,[culture-only] septic stays with no t_c,1
+eicu,[antibiotic-only] stays with t_c,3
+eicu,[antibiotic-only] stays with t_c < 4 h (variants only; not excluded),0
+eicu,[antibiotic-only] septic stays with t_c,2
+eicu,"[antibiotic-only] septic stays, t_c before onset (n)",2
+eicu,"[antibiotic-only] septic stays, t_c before onset (% of septic with t_c)",100.0
+eicu,"[antibiotic-only] onset minus t_c, h, median [IQR] (septic with t_c)","8.0 [7.0, 9.0]"
+eicu,"[antibiotic-only] septic stays, t_c at or after onset (n)",0
+eicu,[antibiotic-only] septic stays with no t_c,0
+eicu,stays where t_c(main) differs: any antibiotic vs course start,0
+eicu,t_c(main) rule used,abx; antibiotic rule any
+eicu,hospitals with no recorded cultures (all adult stays),1
+eicu,hospitals in adult stays,2

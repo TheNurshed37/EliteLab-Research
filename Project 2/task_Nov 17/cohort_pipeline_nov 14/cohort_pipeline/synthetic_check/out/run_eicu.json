@@ -1,0 +1,18 @@
+{
+  "pipeline_version": "0.1",
+  "args": {
+    "src": "eicu",
+    "extract_dir": "synthetic_check\\eicu_extract",
+    "raw_dir": "synthetic_check\\eicu_raw",
+    "out_dir": "synthetic_check\\out",
+    "main_rule": null,
+    "abx_rule": "any"
+  },
+  "main_rule_used": "abx",
+  "input_md5": {
+    "synthetic_check\\eicu_extract\\stays_eicu.csv": "3b75f54a7abe8c459b590b27dbf88be7",
+    "synthetic_check\\eicu_extract\\events_eicu.csv": "b46b4ffc5280d0a353126c8387374982",
+    "synthetic_check\\eicu_raw\\patient.csv": "b87b17de381b9f06cc1b592ddf3da4e2",
+    "synthetic_check\\eicu_raw\\microLab.csv": "141e84cb4a7981eff4e405f2af40123b"
+  }
+}

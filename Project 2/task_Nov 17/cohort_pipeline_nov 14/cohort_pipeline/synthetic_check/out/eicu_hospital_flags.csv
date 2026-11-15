@@ -1,0 +1,3 @@
+hospital_id,n_stays,n_any_culture,n_any_abx,n_sepsis3,share_with_culture,share_with_abx,sepsis3_prevalence,flag_no_cultures,flag_prev_lt_15pct
+10,2,1,2,1,0.5,1.0,0.5,False,False
+20,3,0,2,1,0.0,0.6667,0.3333,True,False

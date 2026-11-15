@@ -1,0 +1,5 @@
+stay_id,los_h,age,onset_h,patient_id,hospital_id,order_key,t_abx,t_cult,t_abx_any,t_abx_course,t_main,septic_group_main,septic_group_cult,septic_group_abx
+1,200.0,70,20.0,p1,10,0,10.0,10.0,10.0,10.0,10.0,tc_before_onset,tc_before_onset,tc_before_onset
+2,200.0,70,,p2,10,0,12.0,,12.0,12.0,12.0,not_septic,not_septic,not_septic
+3,200.0,70,14.0,p3,20,0,8.0,,8.0,8.0,8.0,tc_before_onset,no_tc,tc_before_onset
+4,200.0,70,,p4,20,0,,,,,,not_septic,not_septic,not_septic

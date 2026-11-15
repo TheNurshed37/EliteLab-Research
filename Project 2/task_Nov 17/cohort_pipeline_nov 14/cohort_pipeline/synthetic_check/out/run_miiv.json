@@ -1,0 +1,17 @@
+{
+  "pipeline_version": "0.1",
+  "args": {
+    "src": "miiv",
+    "extract_dir": "synthetic_check\\miiv_extract",
+    "raw_dir": "synthetic_check\\miiv_raw",
+    "out_dir": "synthetic_check\\out",
+    "main_rule": null,
+    "abx_rule": "course3d"
+  },
+  "main_rule_used": "both",
+  "input_md5": {
+    "synthetic_check\\miiv_extract\\stays_miiv.csv": "ca1f7d60e523a1b4814b389a34ca7e47",
+    "synthetic_check\\miiv_extract\\events_miiv.csv": "ab864d6e2fef747b45b5311f6810d8e1",
+    "synthetic_check\\miiv_raw\\icustays.csv": "75efa32d46fbfa005e855c6521da5076"
+  }
+}

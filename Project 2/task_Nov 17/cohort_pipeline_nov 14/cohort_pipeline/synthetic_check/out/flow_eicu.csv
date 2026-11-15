@@ -1,0 +1,7 @@
+step,n_stays
+ICU stays in extract,5
+with identifiers in raw tables,5
+adults (age >= 18; 0 with missing age dropped),5
+first ICU stay per patient (0 patients had more than one adult stay; later stays dropped),5
+"excluded onset or t_c < 4 h (onset only 0, t_c only 1, both 0)",4
+final cohort,4
