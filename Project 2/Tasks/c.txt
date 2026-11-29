@@ -1,0 +1,10 @@
+We will use MIMIC-IV as our main dataset for training and validation. eICU will be used for external testing later. For the model architecture, our current plan is to use GRU, not CNN, Transformer or U-Net.
+
+We have four models to compare:
+
+B1 – Normal GRU for sepsis prediction.
+B4 – GRU without specified care-process features.
+B5 – GRU trained using records before the first suspicion-related action.
+URA – GRU with two prediction heads: one for sepsis risk and another for future doctor-action risk.
+
+For the initial pilot, we only need to train B1 and URA using MIMIC-IV training/validation data. We should not touch the test data. Can you tell us exactly where you are facing difficulty? Is it downloading the dataset, extracting patient information, selecting input features, or implementing the GRU mode
