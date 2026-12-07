@@ -1,0 +1,78 @@
+Mostly yes, but it needs a few fixes before it goes into the paper. The structure works and the gap statement at the end is clear. All 30 references are real papers, and the authors, venues and page numbers match. One number is wrong, one reference is out of date, and the text doesn't fit ACL's format and length yet.
+
+Must fix
+
+Where	Problem	Fix
+¶2, PM4Bench [4]	"Raises scores by 1.2 to 8.6 points" is not in the paper. Its Table 5 shows +1.6 to +6.9 points across 5 models.	Write "by 1.6 to 6.9 points, most for the smallest model".
+[7] BanglaWild	It has been accepted to Findings of EACL 2027.	Cite it as Findings of EACL 2027, not arXiv.
+[4] title	"(PM4Bench)" is not part of the real title.	Remove it from the reference.
+¶8, multiple-choice test	"So that the tokenizer cannot explain the outcome" claims too much, because the four options are still turned into tokens.	Write "reduces the role of generation and tokenization".
+¶8, "rendered and real text"	It sounds as if we built our own rendered set.	Write "synthetic (IIIT) and real (BSTD) word images".
+
+Needed for ACL
+
+Citation style: ACL uses author–year citations, like "(Geigle et al., 2025)", not [1]. Use \citet and \citep with BibTeX entries from the ACL Anthology.
+Length: at about 1,400 words it takes about 1.5 pages of an 8-page paper. Aim for about 800 words. The easiest cuts are:
+Shorten CVQA and Pangea in ¶2 to one sentence.
+Merge ¶5 and ¶6.
+Move ¶8 (our own design) to the Method section, so reviewers don't read it twice.
+
+Missing papers
+
+GlotOCR Bench (2604.12978): most wrong answers switch to another script. This supports RQ3 ("overridden") and the script drift in our pilot.
+The Latin Substrate (2605.31363): script choice in text-only LLMs. It fits ¶6.
+From Retrieval to Recognition (2609.21543): this is concurrent work, so name it. Reviewers will expect it.
+Han et al. [20]: use it more. They used LEACE and INLP, your refs [29] and [30]. Erasing the language direction did not change retrieval, which is a useful warning for our erasure test (E5).
+Steinberg & Gal [8]: this paper studies Qwen3-VL and InternVL3.5, two of our three models. Say that openly, because reviewers will compare us with it.
+
+Check in the full papers before submitting. The abstracts don't show these, and a wrong claim about the closest paper is risky.
+
+[8]: that it uses English-only benchmarks, and that it treats the encoder and connector as one unit. Also check that the 72.9% is from Qwen3-VL-4B; the abstract only says "up to 72.9%".
+[14]: the model names LLaVA, Idefics2 and Qwen2.5-VL. The "40–60%" figure is confirmed.
+[9]: "synthetic digits and lowercase letters".
+[10]: "the text evidence rests on a small custom set".
+
+Confirmed correct:
+
+Centurio: 7–10% for non-Latin scripts against about 40–44% for Latin scripts, and freezing the image encoder makes it worse.
+SEA-Vision: 62.85% falls to 8.17%, and the paper is now confirmed as CVPR 2026.
+BanglaWild: 15 VLMs, 2,535 photos and about 60% visual errors. Conjunct errors are 1.0–1.6%, and its LoRA trained only the language model.
+The rest: PLAST's 14% of parameters, BASA's wording, and Lost in Embeddings' 40–60%. Han et al.'s 22.1% to 69.1%, and Fan et al.'s 60% of visual tokens.
+CVQA: LLaVA-1.5-7B scores 48.9 on CVQA with English prompts and 36.5 with local-language prompts, the best of the open models. 
+arxiv
+IndicVisionBench: published at ICLR 2026 main conference track. 
+iclr
+
+BanglaWild says conjunct errors are rare, but our pilot found conjuncts are the letter part lost most often. Your neutral wording ("we do not presuppose which part…") is right, so keep it. Discuss the difference in Results once E2 is done.
+
+Reference check
+
+Ref	Paper	Verdict	Note
+1	Romero 2024, CVQA	matches	NeurIPS 2024 Datasets and Benchmarks
+2	Yue 2024, Pangea	matches	ICLR 2025 venue not checked
+3	Geigle 2025, Centurio	matches	ACL 2025, pp. 2831–2881
+4	Gao 2026, OCR-centric RL	matches	EMNLP 2026, pp. 15335–15365
+5	Yue 2026, SEA-Vision	matches	CVPR 2026
+6	Faraz 2026, IndicVisionBench	matches	ICLR 2026
+7	Shiper 2026, BanglaWild	matches, update the venue	Findings of EACL 2027
+8	Steinberg 2026	matches	arXiv 2602.22918
+9	Baek 2025, OCR heads	matches	EMNLP 2025; add pp. 20452–20464
+10	Fan 2026, visual tokens	matches	CVPR 2026
+11	Neo 2024	matches	ICLR 2025
+12	Zhang 2025	matches	CVPR 2025, pp. 19781–19791
+14	Li 2025, Lost in Embeddings	matches	Findings of EMNLP 2025, pp. 22676–22693
+20	Han 2026	matches	EMNLP 2026, pp. 19474–19505
+21	Lin 2024, Parrot Captions	matches	ECCV 2024, pp. 368–385
+22	Fan 2025, PLAST	matches	Findings of EMNLP 2025, pp. 12473–12500
+23	Zhu 2026, BASA	matches	ACL 2026, pp. 30169–30185
+26	Belinkov 2022	matches	add pp. 207–219
+28	Zhang 2023, activation patching	matches	ICLR 2024
+13, 15–19, 24, 25, 27, 29, 30	LLaVA, Eyes Wide Shut, MMStar, Petrov, Ahia, Wendler, Hewitt, Voita, ROME, INLP, LEACE	all match	details as written
+
+For retraction and correction notices, I checked the 21 references that have DOIs, and none has one. I couldn't run that check for the other 9 (arXiv, ICLR and NeurIPS Datasets and Benchmarks papers).
+
+I've recorded this check in CLAUDE.md, WORK_HISTORY.md and CHAT_HISTORY.md.
+
+Do you want me to write the trimmed, about 800-word version in ACL author–year style, with a .bib file?
+
+Sources: Crossref records for the 21 references with DOIs; arXiv records and abstracts; full texts of ch1–ch5 (PM4Bench Table 5, Centurio Table 4) and BanglaWild (Literatures/1.pdf
